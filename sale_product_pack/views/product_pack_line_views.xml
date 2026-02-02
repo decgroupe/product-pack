@@ -30,10 +30,8 @@
                 expr="//field[@name='order_line']/list//field[@name='price_subtotal']"
                 position="after"
             >
-                <field name="pack_modifiable" column_invisible="True" />
-                <field name="pack_parent_line_id" column_invisible="True" />
                 <button
-                    string="Locked"
+                    title="Locked"
                     name="action_open_parent_pack_product_view"
                     type="object"
                     invisible="not pack_parent_line_id or pack_modifiable"
