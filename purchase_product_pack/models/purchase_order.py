@@ -14,6 +14,12 @@ class PurchaseOrder(models.Model):
             order_lines = data["order_line"]
             new_order_lines = []  # Create a new list for modified order_lines
             for order_line in order_lines:
+                if order_line[0] != 0:
+                    new_order_lines.append(order_line)
+                    continue  # Add lines that are not new
+                if "pack_parent_line_id" not in order_line[2]:
+                    new_order_lines.append(order_line)
+                    continue  # Add lines that do not have a pack_parent_line_id
                 pack_parent_id = order_line[2]["pack_parent_line_id"]
                 pack_parent = self.env["purchase.order.line"].browse(pack_parent_id)
                 if not (pack_parent and pack_parent.order_id == self):
